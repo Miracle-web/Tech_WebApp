@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to TechCrush</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0b132b 0%, #1f4068 100%);
+      color: #f3f6ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      max-width: 960px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      margin: 0 0 16px;
+      letter-spacing: 0.05em;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 0 0 30px;
+    }
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      color: #0b132b;
+      background: #ffd166;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+    .features {
+      display: grid;
+      gap: 18px;
+      margin-top: 30px;
+      text-align: left;
+    }
+    .feature {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .feature h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+    .feature p {
+      margin: 0;
+      color: #d8e2ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TechCrush</h1>
+    <p>Welcome to TechCrush — your destination for bold ideas, modern products, and creative technology solutions that transform the way people live and work.</p>
+    <a class="button" href="#explore">Explore</a>
+
+    <div class="features" id="explore">
+      <div class="feature">
+        <h2>Innovative Design</h2>
+        <p>Crafted experiences with clean visuals, delightful interactions, and intuitive interfaces.</p>
+      </div>
+      <div class="feature">
+        <h2>Smart Technology</h2>
+        <p>Built on modern tools and strategies that help teams move faster and scale stronger.</p>
+      </div>
+      <div class="feature">
+        <h2>Results Focused</h2>
+        <p>Designed to solve real problems and drive measurable impact for your business.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
