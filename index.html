@@ -3,93 +3,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to TechCrush</title>
+  <title>Welcome Home</title>
   <style>
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #0b132b 0%, #1f4068 100%);
-      color: #f3f6ff;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: radial-gradient(circle at top, #f7c0c0 0%, #7f0d0d 35%, #200205 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
     }
-    .container {
-      max-width: 960px;
-      padding: 40px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
-      text-align: center;
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      height: 80vh;
+      min-height: 580px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.12), rgba(0,0,0,0.4));
+      border-radius: 28px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
     }
-    h1 {
-      font-size: 3rem;
-      margin: 0 0 16px;
-      letter-spacing: 0.05em;
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(to bottom, #8a0303 0%, #450101 45%, #250000 100%);
+      box-shadow: inset 0 0 120px rgba(0,0,0,0.35);
+      transform-origin: left center;
+      animation: openLeft 1.2s ease forwards;
     }
-    p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      margin: 0 0 30px;
+
+    .curtain.right {
+      right: 0;
+      left: auto;
+      transform-origin: right center;
+      animation: openRight 1.2s ease forwards;
     }
-    .button {
-      display: inline-block;
-      padding: 14px 28px;
-      color: #0b132b;
-      background: #ffd166;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 999px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    .curtain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 24%),
+                        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.06), transparent 18%),
+                        linear-gradient(transparent 50%, rgba(255,255,255,0.06) 50%);
+      background-size: 100% 70%, 100% 65%, 100% 16px;
+      background-repeat: no-repeat, no-repeat, repeat-y;
+      opacity: 0.9;
     }
-    .button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+
+    .curtain-pole {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 16px;
+      background: linear-gradient(180deg, #f7e2ae 0%, #c38f20 100%);
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
     }
-    .features {
-      display: grid;
-      gap: 18px;
-      margin-top: 30px;
-      text-align: left;
+
+    .curtain-pole.left {
+      left: 50%;
+      transform: translateX(-100%);
     }
-    .feature {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 20px;
+
+    .curtain-pole.right {
+      right: 50%;
+      transform: translateX(100%);
     }
-    .feature h2 {
-      margin: 0 0 10px;
-      font-size: 1.2rem;
+
+    .stage h1 {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: fit-content;
+      padding: 0 24px;
+      color: #fff9fc;
+      font-size: clamp(3.8rem, 5vw, 6rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      z-index: 1;
     }
-    .feature p {
-      margin: 0;
-      color: #d8e2ff;
+
+    .welcome-subtitle {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #f4d8d8;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.18), transparent 35%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    @keyframes openLeft {
+      0% { transform: translateX(0) scaleX(1); }
+      100% { transform: translateX(-105%) scaleX(1); }
+    }
+
+    @keyframes openRight {
+      0% { transform: translateX(0) scaleX(1); }
+      100% { transform: translateX(105%) scaleX(1); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>TechCrush</h1>
-    <p>Welcome to TechCrush — your destination for bold ideas, modern products, and creative technology solutions that transform the way people live and work.</p>
-    <a class="button" href="#explore">Explore</a>
-
-    <div class="features" id="explore">
-      <div class="feature">
-        <h2>Innovative Design</h2>
-        <p>Crafted experiences with clean visuals, delightful interactions, and intuitive interfaces.</p>
-      </div>
-      <div class="feature">
-        <h2>Smart Technology</h2>
-        <p>Built on modern tools and strategies that help teams move faster and scale stronger.</p>
-      </div>
-      <div class="feature">
-        <h2>Results Focused</h2>
-        <p>Designed to solve real problems and drive measurable impact for your business.</p>
-      </div>
-    </div>
+  <div class="stage">
+    <div class="curtain"></div>
+    <div class="curtain right"></div>
+    <div class="curtain-pole left"></div>
+    <div class="curtain-pole right"></div>
+    <div class="spotlight"></div>
+    <h1>Welcome home</h1>
+    <div class="welcome-subtitle">The curtains are open just for you.</div>
   </div>
 </body>
 </html>
